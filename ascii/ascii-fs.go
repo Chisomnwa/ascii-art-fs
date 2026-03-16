@@ -5,33 +5,29 @@ import (
 	"strings"
 )
 
-func ReadBanner(file string) ([]string, error) {
+func BannerReader(file string) ([]string, error) {
 	/*
-	Reads banner files
+	Reads the banner files
 	*/
-	data, err := os.ReadFile(file)
+	data, err := os.ReadFile(file) 
+
 	if err != nil {
-		return nil, err
+	return nil, err
 	}
 
-	// Split the file content into new lines and convert them to string
 	lines := strings.Split(string(data), "\n")
-	return lines, nil
+	return lines, err
 }
 
-func BuildAsciiMap(lines []string) map[rune][]string {
+func BuildMap(lines []string) map[rune][]string {
 	/*
-	Converts the banner files to a map container
-	*/ 
+	Build a map container for the banner files
+	*/
 	asciiMap := make(map[rune][]string)
 
-	// This variable will be converted to rune ASCII Characters
-	// We start at 32 because printable ASCII characters start at 32
 	char := 32
 
-	// Store exactly eight lines of each ASCII character 
-	// ignoring the blank that seperates them
-	for i := 1; i < len(lines); i += 9 {
+	for i:= 1; 1 < len(lines); i += 9 {
 		asciiMap[rune(char)] = lines[i : i+8]
 		char++
 	}
@@ -40,19 +36,13 @@ func BuildAsciiMap(lines []string) map[rune][]string {
 
 func PrintAscii(text string, asciiMap map[rune][]string) string {
 	/*
-	Prints the aascii art on the command line
+	Prints the ascii characters
 	*/
-
-	// decalre what we want to return
 	var result strings.Builder
+	
+	words := strings.Split(text, "\\n")
 
-	// Split the text into new lines using "\n" as a seperator
-	lines := strings.Split(text, "\\n")
-
-
-	// In case "\n" appears as the first line, ignore it
-	// so we don't print unnecessary leading blank line
-	for i, line := range lines {
+	for i, line := range words {
 		if line == "" {
 			if i != 0 {
 				result.WriteString("\n")
@@ -60,8 +50,8 @@ func PrintAscii(text string, asciiMap map[rune][]string) string {
 			continue
 		}
 
-		// This loops through each ascii character in the map container
-		// And prints them horizontally row by row
+		// Loop through the characters in asciiMap
+		// and print them horizontally row by row
 		for row := 0; row < 8; row++ {
 			for _, char := range line {
 				result.WriteString(asciiMap[char][row])
