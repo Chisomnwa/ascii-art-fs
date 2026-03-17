@@ -27,7 +27,7 @@ func BuildMap(lines []string) map[rune][]string {
 
 	char := 32
 
-	for i:= 1; 1 < len(lines); i += 9 {
+	for i:= 1; i < len(lines); i += 9 {
 		asciiMap[rune(char)] = lines[i : i+8]
 		char++
 	}
