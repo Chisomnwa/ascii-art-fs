@@ -96,7 +96,6 @@ The program outputs ASCII art to the console. For example, input `"hello\\n\\nth
 ## Project Structure
 ascii-art-fs/  
 ├── main.go  
-├── main_test.go  
 ├── ascii/  
 │   ├── ascii-fs.go  
 │   └── ascii-fs_test.go  
